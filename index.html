@@ -4,17 +4,164 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio Terminal</title>
+  <title>Lorenzo Mauri | Portfolio</title>
+  <meta name="description" content="Consulente informatico e cybersecurity a Roma. Progetti, esperienze e un terminale da provare.">
+  <link rel="canonical" href="https://lolducks.github.io/portfoliowebsite/">
+
+  <!-- Preview shown when the link is shared (WhatsApp, LinkedIn...). It needs full addresses -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lolducks.github.io/portfoliowebsite/">
+  <meta property="og:title" content="Lorenzo Mauri">
+  <meta property="og:description" content="Consulente informatico e cybersecurity a Roma. Progetti, esperienze e un terminale da provare.">
+  <meta property="og:image" content="https://lolducks.github.io/portfoliowebsite/assets/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Un terminale con scritto: Lorenzo Mauri, consulente informatico e cybersecurity, Roma">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/menu-icon.png">
   <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
 
+  <noscript>
+    <p>Lorenzo Mauri, IT and cybersecurity consultant in Rome. This site needs JavaScript, but you can read everything here:
+      <a href="assets/responses/about.html">about me</a>,
+      <a href="assets/responses/projects.html">projects</a>,
+      <a href="assets/responses/contact.html">contact</a>.</p>
+  </noscript>
+
   <div id="background">
-    <div id="taskbar"></div>
     <div id="sfondo"></div>
   </div>
     
+  <header id="taskbar">
+    <div class="bar-group">
+      <button type="button" id="menu-button" class="bar-item" data-popup="app-menu" title="Applications" aria-label="Applications">
+        <img src="assets/menu-icon.png" alt="" />
+      </button>
+      <span class="bar-separator"></span>
+      <button type="button" id="show-desktop" class="bar-item" title="Show desktop" aria-label="Show desktop">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="desk" x1="0" x2="1"><stop offset="0" stop-color="#2f6fe8"/><stop offset="1" stop-color="#6a3fc0"/></linearGradient></defs><rect x="2" y="4" width="20" height="16" rx="1" fill="url(#desk)"/><path d="M9 17h1.5M11.5 17H13M14 17h1.5" stroke="#fff" stroke-width="1.6"/></svg>
+      </button>
+      <button type="button" class="bar-item" data-run="ls ~" title="Files" aria-label="Files">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h7l2 3h8v4H3z" fill="#3a78f2"/><rect x="2" y="9" width="20" height="12" rx="1" fill="#f3f3f1"/><path d="M9 12.5h6" stroke="#b9b5ab" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button type="button" class="bar-item" data-run="about" title="About me" aria-label="About me">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15H5z" fill="#f3f3f1"/><path d="M15 2v5h5z" fill="#c4c4c0"/><path d="M8 8h5M8 11.5h6" stroke="#7a7f85" stroke-width="1.5"/><circle cx="17" cy="17.5" r="5.5" fill="#d3202f"/><path d="M14.8 19.7l4.4-4.4" stroke="#fff" stroke-width="2"/></svg>
+      </button>
+      <a class="bar-item" href="https://github.com/LOLDucks" target="_blank" rel="noopener" title="Browser: my GitHub (opens a new tab)" aria-label="GitHub, opens a new tab">
+        <img src="assets/firefox-icon.png" alt="" class="native" />
+      </a>
+      <button type="button" id="taskbar-launcher" class="bar-item" title="Open terminal" aria-label="Open terminal">
+        <img src="assets/kali-terminal.png" alt="" />
+      </button>
+      <button type="button" class="bar-item narrow" data-popup="command-menu" title="Commands" aria-label="Commands">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+      </button>
+      <span class="bar-separator"></span>
+      <div class="bar-group" id="workspaces" role="group" aria-label="Workspaces"></div>
+      <span class="bar-separator"></span>
+      <button type="button" id="taskbar-entry" class="bar-item" data-state="open" title="Minimize terminal" aria-label="Terminal window">
+        <img src="assets/kali-terminal.png" alt="" />
+      </button>
+    </div>
+
+    <div class="bar-group">
+      <canvas id="cpu-graph" width="176" height="31" title="CPU (simulated)" aria-hidden="true"></canvas>
+      <button type="button" id="network" class="bar-item" data-popup="network-panel" title="Network" aria-label="Network">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14h-4v-2H7v2H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 6v4M12 6v4M16 6v4" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+      <button type="button" id="volume" class="bar-item" aria-pressed="false" title="Key sounds: off" aria-label="Key sounds">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><path class="when-on" d="M16 8a5.5 5.5 0 0 1 0 8M18.5 5a9.5 9.5 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="2"/><path class="when-off" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <button type="button" id="bell" class="bar-item" data-popup="tips-panel" title="Tips" aria-label="Tips">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a6.5 6.5 0 0 0-6.5 6.5V14L3 18h18l-2.5-4V8.500A6.5 6.5 0 0 0 12 2zM9.5 19.500a2.5 2.5 0 0 0 5 0z" fill="currentColor"/></svg>
+      </button>
+      <span id="battery" class="bar-item" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v2h3v18H6V4h3z" fill="none" stroke="currentColor" stroke-width="1.8"/><rect id="battery-level" x="7.5" y="5.5" width="9" height="15" fill="#2fb79a"/></svg>
+      </span>
+      <button type="button" class="bar-item text language-button" title="Switch to Italian" aria-label="Switch to Italian">EN</button>
+      <button type="button" id="clock" class="bar-item text" data-popup="calendar-panel" aria-label="Clock and calendar"></button>
+      <span class="bar-separator"></span>
+      <button type="button" id="lock" class="bar-item" title="Lock screen" aria-label="Lock screen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="1.5" fill="currentColor"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+      </button>
+      <button type="button" id="logout" class="bar-item" title="Log out and restart the session" aria-label="Log out">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 6.500a7.5 7.5 0 1 0 0 11" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M10 12h11M17.5 8l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+      </button>
+      <button type="button" id="save-session" class="bar-item" title="Save the terminal session as a text file" aria-label="Save the terminal session as a text file">
+        <img src="assets/flameshot-icon.png" alt="" class="native" />
+      </button>
+    </div>
+  </header>
+
+  <!-- Panels opened from the taskbar -->
+  <div id="app-menu" class="popup" hidden>
+    <button type="button" data-run="about">About me</button>
+    <button type="button" data-run="projects">Projects</button>
+    <button type="button" data-run="contact">Contact</button>
+    <button type="button" data-run="ls ~">Files</button>
+    <hr />
+    <a href="https://github.com/LOLDucks" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="https://www.linkedin.com/in/loremauri/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <hr />
+    <button type="button" data-action="lock">Lock screen</button>
+    <button type="button" data-action="logout">Log out</button>
+  </div>
+  <div id="command-menu" class="popup" hidden>
+    <button type="button" data-run="help"><code>help</code></button>
+    <button type="button" data-run="cat ~/work_experience.txt"><code>cat work_experience.txt</code></button>
+    <button type="button" data-run="cat ~/certifications.txt"><code>cat certifications.txt</code></button>
+    <button type="button" data-run="cat ~/skills.json"><code>cat skills.json</code></button>
+    <button type="button" data-run="ls ~/projects"><code>ls projects</code></button>
+    <button type="button" data-run="clear"><code>clear</code></button>
+  </div>
+  <div id="network-panel" class="popup panel" hidden></div>
+  <div id="tips-panel" class="popup panel" hidden>
+    <p>TAB completes commands and file names.</p>
+    <p>Double-click the title bar to go full screen.</p>
+    <p><code>ls -a</code> shows hidden files too.</p>
+  </div>
+  <div id="calendar-panel" class="popup panel" hidden></div>
+
+  <dialog id="lock-screen" aria-label="Locked screen">
+    <div id="lock-time"></div>
+    <div id="lock-date"></div>
+    <button type="button" id="unlock">Unlock</button>
+    <p>Press any key or click. No password: the duck trusts you.</p>
+  </dialog>
+
+  <!-- Desktop icons: double-click (or Enter) runs the command in data-open -->
+  <div id="desktop">
+    <button type="button" class="desktop-icon" data-open="ls ~/trash" title="Double-click to open">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 14h30l-4 30H13z" fill="#ecebe8"/><ellipse cx="24" cy="13" rx="16" ry="5" fill="#cfcdc8"/><path d="M14 13l5-6 5 4 6-5 4 7z" fill="#fff"/><path d="M18 22l1.5 16M24 22v16M30 22l-1.5 16" stroke="#c9c7c2" stroke-width="2"/></svg>
+      <span>Trash</span>
+    </button>
+    <button type="button" class="desktop-icon" data-open="df -h" title="Double-click to open">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="4" width="32" height="40" rx="3" fill="#f4f4f4"/><circle cx="24" cy="20" r="10" fill="none" stroke="#1d1d1d" stroke-width="3"/><rect x="8" y="36" width="32" height="8" fill="#1d1d1d"/><circle cx="35" cy="40" r="1.6" fill="#5fe08a"/></svg>
+      <span>File system</span>
+    </button>
+    <button type="button" class="desktop-icon" data-open="ls ~" title="Double-click to open">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 10h16l4 5h20v25H4z" fill="#2b62d9"/><path d="M4 17h40v23H4z" fill="#3f82f7"/><path d="M24 20l-9 8h3v7h4.5v-5h3v5H30v-7h3z" fill="#fff"/></svg>
+      <span>Home</span>
+    </button>
+    <button type="button" class="desktop-icon" data-open="ls ~/projects" title="Double-click to open">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 10h16l4 5h20v25H4z" fill="#2b62d9"/><path d="M4 17h40v23H4z" fill="#3f82f7"/></svg>
+      <span>projects</span>
+    </button>
+    <button type="button" class="desktop-icon" data-open="./recon.sh" title="Double-click to open">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 4h20l9 9v31H10z" fill="#efefed"/><path d="M30 4v9h9z" fill="#c2c2bf"/><path d="M19 20l-2 14M25 20l-2 14M15 24.5h12M14 30h12M32 20v9M32 32v2.5" stroke="#6b6f73" stroke-width="2.4"/></svg>
+      <span>recon.sh</span>
+    </button>
+    <button type="button" class="desktop-icon" data-open="contact" title="Double-click to open">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 4h20l9 9v31H10z" fill="#efefed"/><path d="M30 4v9h9z" fill="#c2c2bf"/><path d="M15 19h19M15 25h19M15 31h19M15 37h12" stroke="#8b8f93" stroke-width="2"/></svg>
+      <span>contact.txt</span>
+    </button>
+  </div>
+
   <div id="terminal-window" class="resizable">
 
     <div class="window-bar" id="drag-bar">
@@ -23,12 +170,12 @@
         <img src="assets/kali-terminal.png" alt="kali logo" class="kali-logo" />
       </div>
 
-      <span class="title">duck@duck:~</span>
+      <span class="title" id="window-title">duck@duck:~</span>
 
       <div class="buttons">
-        <span class="btn left">_</span>
-        <span class="btn middle">□</span>
-        <span class="btn right"> X </span>
+        <button type="button" class="btn left" title="Minimize" aria-label="Minimize">_</button>
+        <button type="button" class="btn middle" title="Maximize" aria-label="Maximize">□</button>
+        <button type="button" class="btn right" title="Close" aria-label="Close">X</button>
       </div>
       
     </div>
@@ -40,6 +187,9 @@
     
 </body>
 
+<script src="lang.js"></script>
+<script src="terminal.js"></script>
 <script src="script.js"></script>
+<script src="taskbar.js"></script>
 
 </html>

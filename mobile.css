@@ -1,84 +1,593 @@
+:root {
+  --background: #0b1118;
+  --surface: #151e28;
+  --line: #263443;
+  --text: #dfe5ea;
+  --muted: #98a6b3;
+  --blue: #4b93ff;
+  --red: #ff5468;
+  --bar: 56px;
+  --visible-height: 100dvh;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
-  background-color: #000f18;
-  color: #c5c8c6;
-  font-family: "Fira Code", monospace;
-  display: flex;
-  flex-direction: column;
-  overflow: auto;
-  position: relative;
+  background: var(--background);
+  color: var(--text);
+  font: 16px/1.5 system-ui, Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
-#mobile-terminal {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  padding: 1rem;
-  padding-top: 5px;
-}
-
-#output {
-  height: calc(100vh - 80px);
-  flex: 1;
-  padding-bottom: 1rem;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(100, 100, 100, 0.4) rgba(0, 0, 0, 0.2);
-  -webkit-overflow-scrolling: touch;
-}
-
-#output::-webkit-scrollbar {
-  width: 8px;
-}
-#output::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.2);
-}
-#output::-webkit-scrollbar-thumb {
-  background: rgba(100, 100, 100, 0.4);
-  border-radius: 4px;
-}
-#output::-webkit-scrollbar-thumb:hover {
-  background: rgba(160, 160, 160, 0.6);
-}
-
-#buttons {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  background-color: #000f18;
-  padding: 0.5rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  justify-content: center;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  z-index: 9999;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  transform: translateZ(0);
-  -webkit-transform: translateZ(0);
+a {
+  color: var(--blue);
 }
 
 button {
-  background: #111;
-  color: #00bfff;
-  border: 1px solid #00bfff;
-  padding: 0.5rem 1rem;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+svg {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* APP BAR */
+
+#app-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  height: var(--bar);
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  background: var(--background);
+  border-bottom: 1px solid var(--line);
+}
+
+#app-bar h1 {
+  flex: 1;
+  margin: 0 8px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+#app-bar button,
+#app-bar a {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: none;
+  color: var(--text);
+}
+
+/* SIDE MENU */
+
+#drawer {
+  width: min(300px, 82vw);
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: var(--surface);
+  color: var(--text);
+}
+
+#drawer[open] {
+  animation: slide-in 0.2s ease-out;
+}
+
+#drawer::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+@keyframes slide-in {
+  from { transform: translateX(-100%); }
+}
+
+.drawer-head {
+  height: 150px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: linear-gradient(to top, rgba(11, 17, 24, 0.85), transparent 75%),
+    url("assets/wallpaper.jpg") 56% 45% / 210% no-repeat;
+}
+
+.drawer-head strong {
+  font-size: 20px;
+}
+
+.drawer-head span {
   font-family: "Fira Code", monospace;
+  font-size: 14px;
+}
+
+#drawer nav {
+  padding: 8px;
+}
+
+#drawer nav a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+
+#drawer nav a[aria-current] {
+  background: rgba(75, 147, 255, 0.18);
+  color: #a9cbff;
+  font-weight: 600;
+}
+
+#drawer hr {
+  border: none;
+  border-top: 1px solid var(--line);
+}
+
+/* HOME */
+
+.hero {
+  height: 46vw;
+  min-height: 200px;
+  max-height: 320px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: linear-gradient(to top, var(--background), rgba(11, 17, 24, 0.55) 35%, transparent 70%),
+    url("assets/wallpaper.jpg") 54% 30% / auto 170% no-repeat;
+}
+
+.hero h2 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.hero p {
+  margin: 4px 0 0;
+}
+
+.modules {
+  padding: 8px 16px 24px;
+}
+
+.modules a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 76px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.modules a:last-child {
+  border-bottom: none;
+}
+
+.modules svg {
+  color: var(--blue);
+}
+
+.modules .root svg {
+  color: var(--red);
+}
+
+.modules strong,
+.modules small {
+  display: block;
+}
+
+.modules small {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* CARDS */
+
+#about,
+#projects-view,
+#contact {
+  padding: 16px 16px 32px;
+}
+
+.intro {
+  margin: 0 0 16px;
+}
+
+.card {
+  margin: 0 0 12px;
+  padding: 16px;
+  background: var(--surface);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.card h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.card h3 {
+  margin: 16px 0 4px;
+  font-size: 16px;
+}
+
+.card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card li + li {
+  margin-top: 10px;
+}
+
+.skill h3 {
+  margin: 12px 0 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  text-transform: capitalize;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chips span {
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: #22303f;
+  font-size: 14px;
+}
+
+.contact-link {
+  display: flex;
+  flex-direction: column;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.contact-link span {
+  color: var(--blue);
+}
+
+.retry {
+  min-height: 48px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 6px;
+  background: #2463c9;
+}
+
+details.card {
+  padding: 0;
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 16px;
+  font-weight: 600;
+  list-style: none;
   cursor: pointer;
 }
 
-button:hover {
-  background-color: #1a1a1a;
-  color: #ffffff;
-  border-color: #3390ff;
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: "+";
+  margin-left: auto;
+  font: 22px/1 monospace;
+  color: var(--blue);
+}
+
+details[open] > summary::after {
+  content: "−";
+}
+
+.details-content {
+  padding: 0 16px 16px;
+}
+
+.details-content ul {
+  padding-left: 20px;
+  list-style: disc;
 }
 
 .project-image {
   display: block;
-  margin: 1rem auto; /* centra l'immagine */
-  width: 40%;
-  max-width: 100%;
+  width: 100%;
   height: auto;
+  margin: 0 0 12px;
+  border-radius: 6px;
 }
 
+/* TERMINAL */
+
+#terminal-view {
+  height: calc(var(--visible-height) - var(--bar));
+  display: flex;
+  flex-direction: column;
+  background: #05090d;
+  font-family: "Fira Code", monospace;
+}
+
+#terminal {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+#output {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px;
+  font-size: 13px;
+  color: #c5c8c6;
+}
+
+#output p,
+#output ul {
+  margin: 8px 0;
+}
+
+#output ul {
+  padding-left: 16px;
+}
+
+#output pre {
+  font-family: inherit;
+  white-space: pre-wrap;
+}
+
+#output .project-image {
+  width: 70%;
+  margin: 12px auto;
+}
+
+#output summary {
+  min-height: 44px;
+  padding: 4px 0;
+}
+
+#output .details-content {
+  padding: 0;
+}
+
+.text-line,
+.sent-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.prompt-top {
+  margin-top: 10px;
+}
+
+.prompt-frame {
+  color: #4b7dff;
+  font-weight: normal;
+}
+
+.prompt-user,
+.prompt-symbol {
+  color: var(--red);
+  font-weight: bold;
+}
+
+.prompt-symbol {
+  white-space: pre;
+}
+
+.prompt-path,
+.typed,
+.sent-text {
+  color: #f8f8f2;
+}
+
+.typed {
+  margin-left: 5px;
+}
+
+.hint,
+.completions {
+  color: #8fa0aa;
+}
+
+.input-line {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.question {
+  flex-wrap: wrap;
+}
+
+.input-wrapper {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.visible-input {
+  width: 100%;
+  min-width: 60px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: #f8f8f2;
+  font: inherit;
+}
+
+.question .visible-input {
+  flex: 1;
+}
+
+.ghost-text {
+  position: absolute;
+  inset: 0 auto auto 0;
+  color: #67747d;
+  white-space: pre;
+  pointer-events: none;
+}
+
+/* iPhone zooms the page when the text of a field is under 16px */
+@supports (-webkit-touch-callout: none) {
+  .visible-input,
+  .ghost-text {
+    font-size: 16px;
+  }
+}
+
+.file-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+}
+
+.file-list .folder {
+  color: #7da2ff;
+  font-weight: bold;
+}
+
+.completions .selected {
+  background: #c5c8c6;
+  color: #05090d;
+}
+
+.matrix {
+  position: absolute;
+  inset: 0;
+  background: #05090d;
+}
+
+#quick-commands,
+#extra-keys {
+  flex: none;
+  display: flex;
+  background: var(--surface);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#quick-commands {
+  gap: 8px;
+  padding: 6px 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-top: 1px solid var(--line);
+}
+
+#quick-commands button {
+  flex: none;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid #3a4c60;
+  border-radius: 4px;
+  background: none;
+  font-size: 13px;
+}
+
+#extra-keys {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+#extra-keys button {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 14px;
+}
+
+#extra-keys button:active,
+#quick-commands button:active {
+  background: #2c4058;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #drawer[open] {
+    animation: none;
+  }
+}
+
+.project-status {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: normal;
+  white-space: nowrap;
+}
+
+.project-status.done {
+  color: #4fe0a0;
+}
+
+.project-status.hold {
+  color: #f0b95a;
+}
+
+/* On the phone the label goes on the right, before the "+" */
+summary .project-status {
+  flex: none;
+  margin-left: auto;
+}
+
+summary:has(.project-status)::after {
+  margin-left: 0;
+}
+
+#app-bar .language-button {
+  font-size: 14px;
+  font-weight: 600;
+}

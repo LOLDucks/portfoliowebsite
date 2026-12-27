@@ -2,26 +2,119 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Terminal Mobile</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0b1118">
+  <title>Lorenzo Mauri | Portfolio</title>
+  <meta name="description" content="Consulente informatico e cybersecurity a Roma. Progetti, esperienze e un terminale da provare.">
+  <link rel="canonical" href="https://lolducks.github.io/portfoliowebsite/">
+
+  <!-- Preview shown when the link is shared (WhatsApp, LinkedIn...). It needs full addresses -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lolducks.github.io/portfoliowebsite/">
+  <meta property="og:title" content="Lorenzo Mauri">
+  <meta property="og:description" content="Consulente informatico e cybersecurity a Roma. Progetti, esperienze e un terminale da provare.">
+  <meta property="og:image" content="https://lolducks.github.io/portfoliowebsite/assets/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Un terminale con scritto: Lorenzo Mauri, consulente informatico e cybersecurity, Roma">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/menu-icon.png">
   <link rel="stylesheet" href="mobile.css">
 </head>
-<body>
-  <div id="mobile-terminal">
-    <div id="output">
-      <div class="line">
-        [+] Welcome to my portfolio<br>
-        Use the buttons below to navigate.
-        <pre style="white-space: pre-wrap; word-wrap: break-word;">!! You're viewing the mobile version — open this site on desktop for the full terminal experience. !! </pre>
-      </div>
-    </div>
-  </div>
-      <div id="buttons">
-      <button onclick="showInfo('about')">About</button>
-      <button onclick="showInfo('projects')">Projects</button>
-      <button onclick="showInfo('contact')">Contact</button>
-    </div>
+<body data-shell="root">
 
+  <noscript>
+    <p>Lorenzo Mauri, IT and cybersecurity consultant in Rome. This site needs JavaScript, but you can read everything here:
+      <a href="assets/responses/about.html">about me</a>,
+      <a href="assets/responses/projects.html">projects</a>,
+      <a href="assets/responses/contact.html">contact</a>.</p>
+  </noscript>
+
+  <header id="app-bar">
+    <button type="button" id="open-drawer" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <h1 id="view-title">NetDuck</h1>
+    <button type="button" class="language-button" title="Switch to Italian" aria-label="Switch to Italian">EN</button>
+    <a href="#terminal-view" id="bar-terminal" aria-label="Open terminal">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3M12.5 15H17"/></svg>
+    </a>
+  </header>
+
+  <dialog id="drawer" aria-label="Menu">
+    <div class="drawer-head">
+      <strong>NetDuck</strong>
+      <span>root@duck</span>
+    </div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About me</a>
+      <a href="#projects-view">Projects</a>
+      <a href="#contact">Contact</a>
+      <a href="#terminal-view">Terminal</a>
+      <hr>
+      <a href="https://github.com/LOLDucks" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/loremauri/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </nav>
+  </dialog>
+
+  <main>
+    <section id="home" class="view" data-title="NetDuck">
+      <div class="hero">
+        <h2>Lorenzo Mauri</h2>
+        <p>IT and cybersecurity consultant, Rome</p>
+      </div>
+      <div class="modules">
+        <a href="#about">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg>
+          <span><strong>About me</strong><small>Experience, certifications, skills</small></span>
+        </a>
+        <a href="#projects-view">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3z"/></svg>
+          <span><strong>Projects</strong><small>AI, apps, drones, electronics</small></span>
+        </a>
+        <a href="#contact">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>
+          <span><strong>Contact</strong><small>Email, GitHub, LinkedIn</small></span>
+        </a>
+        <a href="#terminal-view" class="root">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3M12.5 15H17"/></svg>
+          <span><strong>Terminal</strong><small>Root shell, try 'help' or './recon.sh'</small></span>
+        </a>
+      </div>
+    </section>
+
+    <section id="about" class="view" data-title="About me" hidden></section>
+    <section id="projects-view" class="view" data-title="Projects" hidden></section>
+    <section id="contact" class="view" data-title="Contact" hidden></section>
+
+    <section id="terminal-view" class="view" data-title="Terminal" hidden>
+      <div id="terminal"><div id="output"></div></div>
+      <div id="quick-commands" aria-label="Quick commands">
+        <button type="button" data-run="help">help</button>
+        <button type="button" data-run="ls">ls</button>
+        <button type="button" data-run="./recon.sh">./recon.sh</button>
+        <button type="button" data-run="neofetch">neofetch</button>
+        <button type="button" data-run="matrix">matrix</button>
+        <button type="button" data-run="clear">clear</button>
+      </div>
+      <div id="extra-keys" aria-label="Extra keys">
+        <button type="button" data-key="Tab">TAB</button>
+        <button type="button" data-key="c" data-ctrl>^C</button>
+        <button type="button" data-text="/">/</button>
+        <button type="button" data-text="~">~</button>
+        <button type="button" data-text="-">-</button>
+        <button type="button" data-key="ArrowUp" aria-label="Previous command">↑</button>
+        <button type="button" data-key="ArrowDown" aria-label="Next command">↓</button>
+        <button type="button" data-key="Enter" aria-label="Enter">↵</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="lang.js"></script>
+  <script src="terminal.js"></script>
   <script src="mobile.js"></script>
 </body>
 </html>

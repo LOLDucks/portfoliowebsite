@@ -1,187 +1,257 @@
 <section id="projects">
-  <p style="margin: 0;">Click to expand. <br> <br></p>
+  <p style="margin: 0 0 1rem;">Click to expand.</p>
+
+  <!--   Party games app   -->
+  <details data-file="party-games.txt">
+    <summary>Party Games App <span class="project-status done">finished</span></summary>
+    <div class="details-content">
+
+      <p>
+        A phone app full of games to play with friends when you're out: one phone, a few people, no setup.
+        You enter the names, pick a game and pass the phone around.
+      </p>
+
+      <h3>What's inside:</h3>
+      <ul>
+        <li>Social and word games, such as an impostor game, categories against the clock and an auction where you build the best answer with a small budget</li>
+        <li>Classic games, and the rules of each one a tap away</li>
+        <li>Points that carry over from one game to the next</li>
+        <li>Three languages: Italian, English and Spanish</li>
+      </ul>
+
+      <p><strong>Built with:</strong> React Native and Expo, one codebase for Android and iOS.</p>
+      <p>Not in the stores: I'm still deciding whether it stays a fun project or gets published.</p>
+
+    </div>
+  </details>
+
+  <!--   NetHunter phone   -->
+  <details data-file="nethunter-phone.txt">
+    <summary>NetHunter Phone - Xiaomi Mi 9T <span class="project-status done">finished</span></summary>
+    <div class="details-content">
+
+      <p>
+        My old <strong>Xiaomi Mi 9T</strong>, turned into a pocket Kali Linux: a second life for a phone that would have ended up in a drawer.
+      </p>
+
+      <h3>Setup:</h3>
+      <ul>
+        <li><strong>LineageOS</strong> instead of the original system</li>
+        <li><strong>Root with Magisk</strong></li>
+        <li><strong>Kali NetHunter</strong> on top, with the Kali tools and terminal</li>
+        <li>A <strong>transparent back cover</strong>, to see what's inside</li>
+      </ul>
+
+      <p>I use it to learn and to test my own devices. The phone version of this site is a tribute to it.</p>
+
+    </div>
+  </details>
+
   <!--   3D printer   -->
-  <details>
-  <summary>3D Printer Upgrade - Klipper on CR-10</summary>
+  <details data-file="3d-printer.txt">
+    <summary>3D Printer Upgrade - Klipper on CR-10 <span class="project-status done">finished</span></summary>
     <div class="details-content">
-      
-        <img src="assets/responses/proj_img/printer.png" alt="Main 3D printer image" class="project-image">
 
-        <p>
-          I upgraded my Creality CR-10 by installing <strong>Klipper firmware</strong> to achieve faster, more stable, and more precise prints.
-          The control system is based on a <strong>BIGTREETECH SKR Mini E3 V3.0</strong> board and a <strong>Raspberry Pi 5</strong>,
-          with web-based management via <strong>Fluidd</strong>, which also supports live webcam streaming.
-        </p>
+      <img src="assets/responses/proj_img/printer.webp" loading="lazy" alt="Main 3D printer image" class="project-image">
 
-        <h3>Main Modifications:</h3>
-        <ul>
-          <li>Replaced mainboard with <strong>BIGTREETECH SKR Mini E3 V3.0</strong></li>
-          <li>Added <strong>Raspberry Pi 5</strong> for remote management through Fluidd and Klipper</li>
-          <li>Installed external power supply and fans for improved cooling</li>
-          <li>Repurposed a plastic box as a custom control unit: removed original display, ensured proper airflow, and installed BTT board</li>
-          <li>Added second motor for the Z-axis</li>
-          <li>Reinforced the frame and added anti-vibration feet</li>
-          <li>Modified extruder and cooling fan</li>
-          <li>Integrated <strong>BLTouch</strong> for auto bed leveling</li>
-        </ul>
-
-        <h3>Why this project:</h3>
-        <p>
-          The goal was to create a quieter, faster, and modular machine, perfect for rapid prototyping.
-          This upgrade also gave me the opportunity to deepen my knowledge of Klipper, GPIO pin management,
-          and interfacing between microcontroller and Raspberry Pi.
-        </p>
-
-        <h3>Challenges Faced:</h3>
-        <ul>
-          <li>Firmware flashing issues: Windows added hidden folders to the SD card that broke the update. Solved using Linux to clean the card.</li>
-          <li>Lack of compatible cables: hand-built custom wiring with crimping and soldering.</li>
-        </ul>
-
-        <img src="assets/responses/proj_img/cbprinter.png" alt="Control box and wiring image" class="project-image">
-    
-    </div>
-  </details>
-
-  <!--   CTF Bash script   -->
-  <details>
-    <summary>CTF Bash Scripts</summary>
-    <div class="details-content">
-      
-      <p>Collection of Bash tools for automating CTF procedures.</p>
-
-      <a href="https://github.com/LOLDucks/network-recon">Auto recon, netdiscover + nmap.</a>
-    
-    </div>
-  </details>
-
-    <!--   ChatGPT   -->
-  <details>
-    <summary>Pentest GPT - Custom ChatGPT for CTF & Penetration Testing</summary>
-    <div class="details-content">
-      
       <p>
-        This project is a customized version of ChatGPT, designed specifically to assist with <strong>penetration testing, Capture The Flag (CTF) challenges, and debugging</strong>.
-        It's tailored for intermediate users aiming to boost their efficiency, autonomy, and practical understanding.
+        I upgraded my Creality CR-10 by installing <strong>Klipper firmware</strong> to achieve faster, more stable, and more precise prints.
+        The control system is based on a <strong>BIGTREETECH SKR Mini E3 V3.0</strong> board and a <strong>Raspberry Pi 5</strong>,
+        with web-based management via <strong>Fluidd</strong>, which also supports live webcam streaming.
       </p>
 
-      <h3>Main Features:</h3>
+      <h3>Main Modifications:</h3>
       <ul>
-        <li>Follows a strict, minimalist workflow: no unnecessary text, no skipped steps</li>
-        <li>Explains every command clearly, but only when needed</li>
-        <li>Waits for user confirmation before proceeding to the next step</li>
-        <li>Maintains session state and avoids repetition</li>
-        <li>Always provides official sources (CVE, docs, articles) for exploits and tools</li>
-        <li>Operates under the assumption of a Kali Linux / VirtualBox setup</li>
-        <li>Supports OSINT, password list generation, scan strategy, and live debugging</li>
+        <li>Replaced mainboard with <strong>BIGTREETECH SKR Mini E3 V3.0</strong></li>
+        <li>Added <strong>Raspberry Pi 5</strong> for remote management through Fluidd and Klipper</li>
+        <li>Installed external power supply and fans for improved cooling</li>
+        <li>Repurposed a plastic box as a custom control unit: removed original display, ensured proper airflow, and installed BTT board</li>
+        <li>Added second motor for the Z-axis</li>
+        <li>Reinforced the frame and added anti-vibration feet</li>
+        <li>Modified extruder and cooling fan</li>
+        <li>Integrated <strong>BLTouch</strong> for auto bed leveling</li>
       </ul>
 
-      <h3>Why this project:</h3>
-      <p>
-        I built this GPT to support my daily workflow in CTF and real-world pentests.
-        It helps structure actions, maintain context, and reduce the mental load during complex engagements—while still requiring full user control over the process.
-      </p>
-
-      <p>
-        <strong>Link:</strong>
-        <a href="https://chatgpt.com/g/g-67d9894bd0808191b85d0f34bac8b8c4-pentest" target="_blank">
-          Open Pentest GPT
-        </a>
-      </p>
-
-    </div>
-  </details>
-
-  <!--   Portfolio Website   -->
-  <details>
-    <summary>Portfolio Website</summary>
-    <div class="details-content">
-      <p>Terminal-style personal website built with HTML, CSS, JS. Features command-line navigation and animated UI.</p>
-
-      Link: <a href="https://lolducks.github.io/portfoliowebsite/"> already here </a>
-    </div>
-  </details>
-
-  <!--   ESP32 Drone   -->
-  <details>
-    <summary>Work in Progress - ESP32 Drone</summary>
-    <div class="details-content">
-      
-      <img src="assets/responses/proj_img/drone.png" alt="ESP32 Drone" class="project-image">
-      <p>
-        This custom drone project is built using <strong>two ESP32-S3 modules</strong> — one dedicated to camera streaming and the other for flight control.
-        The goal is to develop a low-cost, modular drone platform with real-time telemetry and video feed.
-      </p>
-
-      <h3>Main Components:</h3>
+      <h3>Challenges Faced:</h3>
       <ul>
-        <li><strong>Motors:</strong> RS2205 2300KV brushless motors</li>
-        <li><strong>Battery:</strong> 4S 3300mAh 50C LiPo</li>
-        <li><strong>Flight sensors:</strong> TOF400C (distance), PMW3901 (optical flow), HMC5883 (magnetometer)</li>
-        <li><strong>Microcontroller:</strong> SP32-S3 for control, ESP32-CAM for camera</li>
+        <li>Firmware flashing issues: Windows added hidden folders to the SD card that broke the update. Solved using Linux to clean the card.</li>
+        <li>Lack of compatible cables: hand-built custom wiring with crimping and soldering.</li>
       </ul>
 
-    </div>
-  </details>
+      <img src="assets/responses/proj_img/cbprinter.webp" loading="lazy" alt="Control box and wiring image" class="project-image">
 
- <!--   PenTest tools   -->
-  <details>
-    <summary>Work in Progress - EDC Pentesting Tools</summary>
-    <div class="details-content">
-
-      <img src="assets/responses/proj_img/edc.png" alt="EDC Multi-Tool Device" class="project-image">
-
-        <p>
-          This custom-built EDC (Every Day Carry) device combines multiple ESP32-based pentest tool into a single portable toolkit for wireless security research and experimentation.
-        </p>
-
-        <h3>Key Features:</h3>
-        <ul>
-          <li><strong>Dual nRF24L01 Modules:</strong> Enables BLE and Bluetooth jamming, as well as BLE advertisement spoofing, inspired by tools like RF-Clown.</li>
-          <li><strong>ESP32-WROOM-32U:</strong> Equipped with an external antenna to extend Wi-Fi range, supporting functionalities similar to the ESP32 Marauder, including Wi-Fi scanning, deauthentication attacks, and packet injection.</li>
-          <li><strong>CC1101 Sub-GHz Transceiver:</strong> Facilitates scanning, capturing, and replaying signals in sub-1 GHz frequencies (e.g., 315, 433, 868, 915 MHz), useful for interacting with devices like garage doors and remote key fobs.</li>
-          <li><strong>Infrared (IR) LEDs:</strong> Allows for IR signal transmission to control or interfere with IR-based devices.</li>
-        </ul>
-
-        <h3>Purpose:</h3>
-        <p>
-          The goal of this project is to create a versatile, portable device that consolidates multiple wireless testing tools into one. It's intended for educational purposes, allowing for the exploration and understanding of various wireless communication protocols and their potential vulnerabilities.
-        </p>
+      <p>Since then I also got an Anycubic Kobra S1. I design my parts in Autodesk Fusion.</p>
 
     </div>
   </details>
 
   <!--   Pwnagotchi   -->
-  <details>
-    <summary>Work in Progress - Pwnagotchi  </summary>
+  <details data-file="pwnagotchi.txt">
+    <summary>Pwnagotchi <span class="project-status done">finished</span></summary>
     <div class="details-content">
 
-      <img src="assets/responses/proj_img/pwn.png" alt="Pwnagotchi device" class="project-image">
+      <img src="assets/responses/proj_img/pwn.webp" loading="lazy" alt="Pwnagotchi device" class="project-image">
 
       <p>
-        This project is a build of <strong>Pwnagotchi</strong>, an AI-powered tool designed to automate the collection of WPA/WPA2 handshakes by passively listening to WiFi traffic.
-        It uses <strong>bettercap</strong> under the hood and evolves over time, optimizing its behavior to capture more handshakes efficiently.
+        My build of the well-known open source gadget that studies Wi-Fi networks and shows its mood on a small e-ink face:
+        a <strong>Raspberry Pi Zero W</strong>, an <strong>eInk display</strong> and a battery pack.
       </p>
+      <p>Built, done, and now enjoying retirement in a drawer.</p>
 
-      <h3>Hardware Setup:</h3>
-      <ul>
-        <li><strong>Raspberry Pi Zero W</strong> as the main board</li>
-        <li><strong>eInk display</strong> for minimalist output and status</li>
-        <li><strong>External WiFi adapter</strong> (monitor mode capable) for extended range and reliability</li>
-        <li><strong>Portable battery pack</strong> for mobile operations</li>
-      </ul>
+    </div>
+  </details>
 
-      <h3>Features:</h3>
+  <!--   Portfolio Website   -->
+  <details data-file="portfolio.txt">
+    <summary>Portfolio Website <span class="project-status done">online</span></summary>
+    <div class="details-content">
+
+      <p>The site you're on: a small desktop with a working terminal, in plain HTML, CSS and JavaScript, no frameworks.</p>
       <ul>
-        <li>AI-assisted learning to improve capture efficiency</li>
-        <li>Captures WPA/WPA2 handshakes in real time</li>
-        <li>Fully automated, headless operation</li>
-        <li>Custom config for plugins, auto-save, and status messages</li>
+        <li>Terminal with files, history, TAB completion and a few hidden commands</li>
+        <li>Working taskbar, workspaces and desktop icons</li>
+        <li>On a phone it becomes an app, with the same terminal inside</li>
       </ul>
+      <p>Code: <a href="https://github.com/LOLDucks/portfoliowebsite" target="_blank" rel="noopener">github.com/LOLDucks/portfoliowebsite</a></p>
+
+    </div>
+  </details>
+
+  <!--   Atlas   -->
+  <details data-file="atlas.txt">
+    <summary>Atlas - my own Jarvis, running at home <span class="project-status hold">on hold</span></summary>
+    <div class="details-content">
 
       <p>
-        The Pwnagotchi interacts with its environment, adapting its scan and deauth strategy based on the networks detected. Ideal for pentesting training, wardriving, or offline password auditing.
+        Atlas is a personal AI assistant in the spirit of <strong>Jarvis</strong>. It runs on my own PC, on an <strong>RTX 5080</strong>,
+        instead of living in someone else's cloud.
       </p>
+
+      <h3>How it differs from Jarvis:</h3>
+      <ul>
+        <li><strong>A team, not one brain:</strong> a small local model only decides who should answer, a larger one writes the text and the analysis</li>
+        <li><strong>Local first:</strong> almost everything has to run at home, and a cloud model steps in only when it's needed</li>
+        <li><strong>A second opinion on request:</strong> a stronger model checks the answers when I ask for it, not behind my back</li>
+        <li><strong>Closed by default:</strong> the web chat is reachable from my home network only when I decide so</li>
+        <li><strong>Short answers:</strong> saying "I don't know" is better than making things up</li>
+        <li><strong>No flying suit.</strong> Yet.</li>
+      </ul>
+
+      <h3>Next steps:</h3>
+      <ul>
+        <li>Voice, both ways, with Atlas talking while the answer is still being written</li>
+        <li>A knowledge base in Obsidian, so it answers from my own notes</li>
+        <li>A virtual inventory of my lab, to know what I have before buying it twice</li>
+      </ul>
+
+    </div>
+  </details>
+
+  <!--   Business card   -->
+  <details data-file="business-card.txt">
+    <summary>Electronic Business Card <span class="project-status hold">on hold</span></summary>
+    <div class="details-content">
+
+      <img src="assets/responses/proj_img/business-card.webp" loading="lazy" alt="Prototype of the business card: the display says to connect to the Honeypot Wi-Fi" class="project-image">
+
+      <p>
+        A business card that is a circuit board. Power it on and it opens a Wi-Fi network called <strong>"Honeypot"</strong>:
+        whoever connects lands on my contact page, like the login page of an airport Wi-Fi. No password asked, nothing collected.
+      </p>
+
+      <h3>Prototype:</h3>
+      <ul>
+        <li><strong>ESP8266</strong> (ESP-12F) running the access point, the DNS and the web page together</li>
+        <li><strong>1.44" colour display</strong> with a pixel animation at startup, then my contacts</li>
+      </ul>
+
+      <h3>What I learned:</h3>
+      <ul>
+        <li>A single blocking delay in the animation froze the whole Wi-Fi page: everything had to become non-blocking</li>
+        <li>Some pins of the ESP8266 are taken by the display bus even when they look free</li>
+      </ul>
+
+      <p><strong>Next step:</strong> from the prototype to a real PCB, with a sliding battery contact as the power switch.</p>
+
+    </div>
+  </details>
+
+  <!--   Drone swarm   -->
+  <details data-file="drone-swarm.txt">
+    <summary>ESP32 Drone Swarm <span class="project-status hold">on hold</span></summary>
+    <div class="details-content">
+
+      <img src="assets/responses/proj_img/drone.webp" loading="lazy" alt="Carbon frame, battery and ESP32 boards of the main drone" class="project-image">
+
+      <p>
+        It started as a single FPV drone. Now the idea is a <strong>swarm of simple micro drones led by a bigger one</strong>:
+        I fly the main drone, and it gives the orders to the others. The final goal is autonomous flight.
+        I'm writing the firmware myself, because installing a ready-made one is no fun.
+      </p>
+
+      <h3>Main drone:</h3>
+      <ul>
+        <li><strong>Frame and motors:</strong> carbon frame, RS2205 2300KV brushless motors, 5" propellers</li>
+        <li><strong>Battery:</strong> 4S 3300mAh 50C LiPo</li>
+        <li><strong>Video:</strong> ESP32-CAM</li>
+      </ul>
+
+      <h3>Micro drones:</h3>
+      <ul>
+        <li><strong>Frame:</strong> a custom PCB that is also the body of the drone, with the ESP32 on board</li>
+        <li><strong>Motors:</strong> small coreless motors with 55 mm propellers, 1S battery</li>
+        <li><strong>Sensors:</strong> MPU-6050 (motion), PMW3901 (optical flow), VL53L1X (distance)</li>
+      </ul>
+
+      <p><strong>Next step:</strong> the PCB of the first micro drone.</p>
+
+    </div>
+  </details>
+
+  <!--   Handheld   -->
+  <details data-file="handheld.txt">
+    <summary>Handheld Multi-Tool <span class="project-status hold">on hold</span></summary>
+    <div class="details-content">
+
+      <img src="assets/responses/proj_img/edc.webp" loading="lazy" alt="First version of the handheld multi-tool" class="project-image">
+
+      <p>
+        A pocket lab to learn how wireless devices work, one module at a time. The first version was built around ESP32 boards only.
+        The new one has a <strong>Raspberry Pi</strong> as the hub, with the menu, and <strong>ESP32</strong> boards as radio modules.
+        No ready-made firmware: the point is to understand each signal by decoding it myself.
+      </p>
+
+      <h3>Planned modules:</h3>
+      <ul>
+        <li><strong>Infrared:</strong> a universal remote that learns from the ones at home</li>
+        <li><strong>Sub-GHz (CC1101):</strong> receiving and studying the signals of my own remotes</li>
+      </ul>
+
+      <p>For learning, and only on my own devices.</p>
+
+    </div>
+  </details>
+
+  <!--   Quiet box   -->
+  <details data-file="quiet-box.txt">
+    <summary>Anti-Eavesdropping Phone Box <span class="project-status hold">on hold</span></summary>
+    <div class="details-content">
+
+      <img src="assets/responses/proj_img/quiet-box.webp" loading="lazy" alt="The airtight box, open, lined with foam" class="project-image">
+
+      <p>
+        Put your phone in the box, close it, and talk freely: the microphones inside should pick up nothing useful.
+        It combines <strong>sound insulation</strong> with <strong>babble noise</strong>, many overlapping voices that cover the real one.
+      </p>
+
+      <h3>What the recordings showed:</h3>
+      <ul>
+        <li>An airtight seal matters more than any padding</li>
+        <li>Foam under the box helps too, because it keeps the vibrations of the table out</li>
+        <li>Voices hide a voice better than a plain whistle, because they sit on the same frequencies</li>
+      </ul>
+
+      <p><strong>Next step:</strong> letting a speech recognition model listen from inside the box, to see if it understands anything.</p>
 
     </div>
   </details>
